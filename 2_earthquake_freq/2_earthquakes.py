@@ -27,16 +27,43 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
+def plot_data(x, y, title = ''):
+  plt.title(f'Mean {time_pd}ly Discharge ± 1 Standard Deviation')
+  plt.grid(alpha=0.3)
+  plt.xticks(rotation=45)
+  plt.tight_layout()
+  plt.show()
+  
+
 df = pd.read_csv('2_earthquake_freq/data/usgs_earthquake_data_2025.csv')
 
 # Calculate the cumulative earthquake count \(N(M)\) at magnitude thresholds of 4.0, 4.2, 4.4, etc.
-min_mag  = float(df['mag'].min()) 
-max_mag = float(df['mag'].max())
+df['mag'] = df['mag'].astype(float)
+min_mag  = df['mag'].min() 
+max_mag = df['mag'].max()
 max_mag = math.ceil(max_mag)
 step = 0.2
 
-intervals = (max_mag - min_mag) / step
+intervals = int((max_mag - min_mag) / step) + 1
 
-mags = np.linspace(min_mag, max_mag,)
+mags = np.linspace(min_mag, max_mag, intervals)
 
-groups = {mag:df['mag'].loc[df['mag' >= mag]] for mag in }
+groups = {}
+counts = {}
+counts_log10 = {}
+
+for m in mags:
+  data = df['mag'].loc[df['mag'] >= m]
+  if len(data) == 0:
+    continue
+  groups[m] = data
+  counts[m] = len(data)
+  counts_log10[m] = math.log10(len(data))
+
+x = list(counts.keys())
+y = list(counts.values())
+y_log = list(counts_log10.values())
+
+plt.scatter(x, y)
+
+apple = 1
