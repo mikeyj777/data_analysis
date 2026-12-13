@@ -54,9 +54,10 @@ counts = {}
 counts_log10 = {}
 
 for m in mags:
-  data = df['mag'].loc[df['mag'] >= m]
-  if len(data) == 0:
+  data_in_bin = df['mag'].loc[(df['mag'] >= m) & (df['mag'] < m + step)]
+  if len(data_in_bin) == 0:
     continue
+  data = df['mag'].loc[df['mag'] >= m]
   groups[m] = data
   counts[m] = len(data)
   counts_log10[m] = math.log10(len(data))
@@ -85,13 +86,13 @@ print(f'ratio \(N(6.0)/N(5.0)\) directly from the observed data: {ans}')
 
 # F. Calculate that same ratio using your fitted mathematical model and compare the two results.
 
-ans_5 = m * 5 + b
 ans_6 = m * 6 + b
+ans_5 = m * 5 + b
 
-ans_56 = 0
+ans_65 = 0
 if ans_5 != 0:
-  ans_56 = ans_6 / ans_5
+  ans_65 = ans_6 / ans_5
   
-print(f'ratio of regressed log10_N(6) / log_10N(5): {ans_56}')
+print(f'ratio of regressed log10_N(6) / log_10N(5): {ans_65}')
 
 apple = 1
