@@ -30,5 +30,14 @@ Objectives:
 
 '''
 
+import os
+import sys
 import numpy as np
 
+sys.path.append(os.path.dirname(os.path.dirname((os.path.abspath(__file__)))))
+
+import pwds_and_keys as pwds
+
+api_key = pwds.OPEN_TOPO_KEY
+
+print(api_key)
