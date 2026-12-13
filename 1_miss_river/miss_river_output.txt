@@ -1,0 +1,49 @@
+Analysis by month
+
+  Calculate the mean discharge for each calendar month.
+  time
+1     611352.226721
+2     654366.890380
+3     771031.809145
+4     794819.253438
+5     786082.851638
+6     676545.454545
+7     547097.916667
+8     396388.843813
+9     302108.333333
+10    297291.322314
+11    324123.430962
+12    453872.950820
+Name: mean, dtype: float64
+
+
+  Determine the standard deviation of discharge for each month.
+  time
+1     250557.272252
+2     235328.926515
+3     243008.728267
+4     220218.651953
+5     220205.377274
+6     226068.899751
+7     216747.635201
+8     148272.874876
+9      98487.670420
+10    133710.712761
+11    164449.425854
+12    213630.984124
+Name: std, dtype: float64
+
+
+  Identify the months with the highest and lowest average discharge.
+  min: Oct
+  max: Apr
+  
+
+
+
+  
+Determine which year had the greatest annual mean discharge: 2019
+Plot the annual seasonal cycle with a shaded band of ±1 standard deviation. (Showing...)
+Backend tkagg is interactive backend. Turning interactive mode on.
+
+'''
