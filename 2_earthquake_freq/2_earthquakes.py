@@ -26,18 +26,19 @@ import math
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from scipy import stats
 
-def plot_data(x, y, title = ''):
-  plt.title(f'Mean {time_pd}ly Discharge ± 1 Standard Deviation')
+def plot_data(x, y, logornot = ''):
+  plt.scatter(x, y)
+  plt.xlabel('M or greater magnitude')
+  plt.title(f'{logornot}Count of earthquakes')
   plt.grid(alpha=0.3)
-  plt.xticks(rotation=45)
-  plt.tight_layout()
   plt.show()
   
 
 df = pd.read_csv('2_earthquake_freq/data/usgs_earthquake_data_2025.csv')
 
-# Calculate the cumulative earthquake count \(N(M)\) at magnitude thresholds of 4.0, 4.2, 4.4, etc.
+# A. Calculate the cumulative earthquake count \(N(M)\) at magnitude thresholds of 4.0, 4.2, 4.4, etc.
 df['mag'] = df['mag'].astype(float)
 min_mag  = df['mag'].min() 
 max_mag = df['mag'].max()
@@ -64,6 +65,33 @@ x = list(counts.keys())
 y = list(counts.values())
 y_log = list(counts_log10.values())
 
-plt.scatter(x, y)
+# B. Plot \(N(M)\) versus \(M\) using linear axes.
+plot_data(x, y)
+# C. Repeat using a logarithmic vertical axis.
+plot_data(x, y_log, logornot='Log ')
+
+# D. Perform linear regression of \(\log_{10}N(M)\) against \(M\), excluding zero counts.
+# note - zero counts omitted during data aggregation
+res = stats.linregress(x, y_log)
+m = res.slope
+b = res.intercept
+
+# E. Calculate the ratio \(N(6.0)/N(5.0)\) directly from the observed data.
+ans = 0
+if 5 in counts and 6 in counts and counts[5] > 0:
+  ans = counts[6] / counts[5]
+
+print(f'ratio \(N(6.0)/N(5.0)\) directly from the observed data: {ans}')
+
+# F. Calculate that same ratio using your fitted mathematical model and compare the two results.
+
+ans_5 = m * 5 + b
+ans_6 = m * 6 + b
+
+ans_56 = 0
+if ans_5 != 0:
+  ans_56 = ans_6 / ans_5
+  
+print(f'ratio of regressed log10_N(6) / log_10N(5): {ans_56}')
 
 apple = 1
